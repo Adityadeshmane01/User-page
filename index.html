@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report. Track. Resolve.</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1 class="main-title">Report. Track. Resolve.</h1>
+            <p class="subtitle">Help improve your community by reporting civic issues and tracking their resolution</p>
+        </header>
+
+        <!-- Submit Report Section -->
+        <section class="submit-report">
+            <div class="card">
+                <h2 class="section-title">Submit Your Report</h2>
+                
+                <form class="report-form" id="reportForm">
+                    <!-- Image Upload -->
+                    <div class="form-group">
+                        <label for="imageUpload" class="upload-label">
+                            <div class="upload-area" id="uploadArea">
+                                <i class="fas fa-camera upload-icon"></i>
+                                <span class="upload-text">Click to upload image or drag & drop</span>
+                                <span class="upload-subtext">PNG, JPG up to 10MB</span>
+                            </div>
+                            <input type="file" id="imageUpload" accept="image/*" hidden>
+                        </label>
+                        <div class="image-preview" id="imagePreview" style="display: none;">
+                            <img id="previewImg" alt="Preview">
+                            <button type="button" class="remove-image" id="removeImage">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="form-group">
+                        <label for="description">Issue Description</label>
+                        <textarea 
+                            id="description" 
+                            placeholder="Describe the civic issue you want to report..."
+                            rows="4"
+                        ></textarea>
+                        <div class="ai-indicator" id="aiIndicator" style="display: none;">
+                            <i class="fas fa-robot"></i>
+                            <span>AI-generated description (you can edit this)</span>
+                        </div>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <div class="location-input">
+                            <input 
+                                type="text" 
+                                id="location" 
+                                placeholder="Detecting your location..."
+                                readonly
+                            >
+                            <button type="button" class="location-btn" id="detectLocation">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </button>
+                        </div>
+                        <small class="form-help">Location will be detected automatically. Click the icon to refresh.</small>
+                    </div>
+
+                    <!-- Pincode -->
+                    <div class="form-group">
+                        <label for="pincode">Pincode</label>
+                        <input 
+                            type="text" 
+                            id="pincode" 
+                            placeholder="Auto-detecting pincode..."
+                            maxlength="6"
+                        >
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        Submit Report
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- User's Previous Reports -->
+        <section class="user-reports">
+            <div class="card">
+                <h2 class="section-title">Your Previous Reports</h2>
+                <div class="reports-table">
+                    <div class="table-header">
+                        <div class="col-serial">S.No.</div>
+                        <div class="col-description">Complaint Description</div>
+                        <div class="col-id">Complaint ID</div>
+                        <div class="col-status">Status</div>
+                    </div>
+                    <div class="table-body" id="reportsTableBody">
+                        <!-- Sample data - will be populated dynamically -->
+                        <div class="table-row">
+                            <div class="col-serial">1</div>
+                            <div class="col-description">Broken streetlight on Main Street causing safety concerns</div>
+                            <div class="col-id">#RPT001</div>
+                            <div class="col-status">
+                                <span class="status-badge pending">Pending</span>
+                            </div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col-serial">2</div>
+                            <div class="col-description">Large pothole near bus stop affecting traffic flow</div>
+                            <div class="col-id">#RPT002</div>
+                            <div class="col-status">
+                                <span class="status-badge in-progress">In Progress</span>
+                            </div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col-serial">3</div>
+                            <div class="col-description">Overflowing garbage bin attracting pests</div>
+                            <div class="col-id">#RPT003</div>
+                            <div class="col-status">
+                                <span class="status-badge resolved">Resolved</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="empty-state" id="emptyState" style="display: none;">
+                    <i class="fas fa-clipboard-list"></i>
+                    <p>No reports submitted yet</p>
+                    <small>Your submitted reports will appear here</small>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
